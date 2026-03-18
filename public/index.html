@@ -8,127 +8,72 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#0f1117;
-  --panel:#171a22;
-  --panel-soft:#1f2430;
-  --text:#eef2ff;
-  --muted:#a4aec4;
-  --line:#2d3342;
-  --brand:#7c5cff;
-  --brand-soft:#9b88ff;
-  --green:#3dd598;
-  --red:#ff6b6b;
-  --yellow:#f8c146;
-  --radius-lg:24px;
-  --radius-md:16px;
-  --shadow:0 20px 40px rgba(0,0,0,.25);
-}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(circle at top left, rgba(124,92,255,.22), transparent 35%),radial-gradient(circle at bottom right, rgba(61,213,152,.16), transparent 30%),var(--bg);color:var(--text);font-family:"Inter",sans-serif}
-button,input,textarea,select{font:inherit}
-.container{max-width:1240px;margin:0 auto;padding:28px 20px 40px}
-.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
-.title h1{margin:0;font-size:40px;line-height:1}.title p{margin:10px 0 0;color:var(--muted);max-width:68ch}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(120px,1fr));gap:12px}
-.stat{background:rgba(255,255,255,.04);border:1px solid var(--line);padding:14px 16px;border-radius:18px;min-width:120px}.stat strong{display:block;font-size:24px}.stat span{color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:390px 1fr;gap:18px;margin-top:24px}
-.panel{background:rgba(23,26,34,.9);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow)}
-.form-panel{padding:20px;position:sticky;top:18px;height:fit-content}.panel h2{margin:0 0 6px;font-size:24px}.helper{color:var(--muted);font-size:14px;margin:0 0 18px}
-.form{display:grid;gap:12px}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:var(--panel-soft);color:var(--text);padding:12px 14px;border-radius:14px}.field textarea{min-height:110px;resize:vertical}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}.primary,.secondary,.danger{border:none;border-radius:14px;padding:12px 14px;font-weight:700;cursor:pointer}.primary{background:var(--brand);color:#fff}.secondary{background:#252b39;color:var(--text);border:1px solid var(--line)}.danger{background:#3a2025;color:#ffd6d6;border:1px solid rgba(255,107,107,.25)}
-.preview{margin-top:12px;border:1px dashed var(--line);background:rgba(255,255,255,.02);border-radius:16px;min-height:160px;padding:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center}.preview img{max-width:100%;max-height:220px;border-radius:14px;object-fit:cover}
-.content-panel{padding:20px}.toolbar{display:grid;grid-template-columns:1.4fr .8fr .8fr auto;gap:10px;margin-bottom:16px}.toolbar input,.toolbar select{width:100%;border:1px solid var(--line);background:var(--panel-soft);color:var(--text);padding:12px 14px;border-radius:14px}.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.chip{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);cursor:pointer}.chip.active{background:rgba(124,92,255,.18);border-color:rgba(124,92,255,.45);color:#fff}
-.list{display:grid;gap:14px}.empty{padding:34px;border:1px dashed var(--line);border-radius:18px;color:var(--muted);text-align:center}.card{display:grid;grid-template-columns:160px 1fr auto;gap:16px;padding:16px;border:1px solid var(--line);border-radius:20px;background:rgba(255,255,255,.03)}.thumb{width:160px;height:120px;border-radius:16px;background:#11151d;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--muted);font-size:13px}.thumb img{width:100%;height:100%;object-fit:cover}.meta-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.meta-top h3{margin:0;font-size:20px}.sub{margin:6px 0 0;color:var(--muted);font-size:13px}.summary{margin:12px 0;color:#dbe2f2;line-height:1.5}.tag-list{display:flex;gap:8px;flex-wrap:wrap}.tag{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(124,92,255,.16);color:#d9d0ff}.type-badge{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(61,213,152,.12);color:#8cffc3;text-transform:capitalize}.side-actions{display:grid;gap:8px;align-content:start}.mini-btn{background:#252b39;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:600}.mini-btn.delete{background:#3a2025;color:#ffd6d6}.status{min-height:22px;margin-top:10px;color:var(--muted);font-size:14px}.status.success{color:var(--green)}.status.error{color:var(--red)}
-@media (max-width:980px){.grid{grid-template-columns:1fr}.form-panel{position:static}.toolbar{grid-template-columns:1fr 1fr}.card{grid-template-columns:1fr}.thumb{width:100%;height:200px}}
-@media (max-width:640px){.stats{grid-template-columns:1fr}.toolbar,.row,.actions{grid-template-columns:1fr}.title h1{font-size:32px}}
+:root{--bg:#0b0e14;--bg2:#101522;--panel:rgba(20,24,34,.92);--panel-soft:#1a2030;--text:#eef2ff;--muted:#97a3bd;--line:#2a3348;--brand:#7c5cff;--brand-2:#4de2c5;--green:#3dd598;--red:#ff7c7c;--yellow:#f6c15d;--radius-xl:28px;--radius-lg:20px;--radius-md:14px;--shadow:0 24px 60px rgba(0,0,0,.35)}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top left, rgba(124,92,255,.24), transparent 30%),radial-gradient(circle at top right, rgba(77,226,197,.12), transparent 28%),linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);color:var(--text);font-family:"Inter",sans-serif}button,input,textarea,select{font:inherit}.container{max-width:1280px;margin:0 auto;padding:28px 20px 44px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}.title h1{margin:0;font-size:42px;line-height:1}.title p{margin:10px 0 0;color:var(--muted);max-width:72ch}.header-actions{display:flex;gap:10px;flex-wrap:wrap}.pill-btn{border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--text);padding:11px 14px;border-radius:999px;cursor:pointer;font-weight:700}.pill-btn:hover{border-color:#4a5775}.ai-indicator{padding:11px 14px;border-radius:999px;background:rgba(77,226,197,.10);color:#b7fff0;border:1px solid rgba(77,226,197,.25);font-weight:700}.ai-indicator.off{background:rgba(246,193,93,.08);color:#ffe09e;border-color:rgba(246,193,93,.22)}.stats{display:grid;grid-template-columns:repeat(4,minmax(120px,1fr));gap:12px;margin-top:18px}.stat{background:rgba(255,255,255,.04);border:1px solid var(--line);padding:16px;border-radius:18px}.stat strong{display:block;font-size:28px}.stat span{font-size:13px;color:var(--muted)}.hero-grid{display:grid;grid-template-columns:390px 1fr;gap:18px;margin-top:22px}.panel{background:var(--panel);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:var(--radius-xl);box-shadow:var(--shadow)}.form-panel{padding:22px;position:sticky;top:16px;height:fit-content}.panel-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}.panel-title h2{margin:0;font-size:25px}.helper{margin:0 0 18px;color:var(--muted);font-size:14px}.form{display:grid;gap:12px}.field label{display:block;font-size:13px;color:var(--muted);margin-bottom:7px}.field input,.field textarea,.field select{width:100%;border:1px solid var(--line);background:var(--panel-soft);color:var(--text);padding:12px 14px;border-radius:var(--radius-md)}.field textarea{min-height:110px;resize:vertical}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.actions{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}.primary,.secondary,.ghost,.danger{border:none;border-radius:14px;padding:12px 14px;font-weight:700;cursor:pointer}.primary{background:linear-gradient(135deg,var(--brand),#966dff);color:#fff}.secondary{background:#263047;color:var(--text);border:1px solid var(--line)}.ghost{background:rgba(255,255,255,.03);color:var(--muted);border:1px solid var(--line)}.danger{background:#3a2025;color:#ffd7d7;border:1px solid rgba(255,124,124,.22)}.preview{margin-top:12px;border:1px dashed var(--line);background:rgba(255,255,255,.02);border-radius:18px;min-height:170px;padding:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);text-align:center}.preview img{max-width:100%;max-height:220px;border-radius:14px;object-fit:cover}.content-panel{padding:20px}.toolbar{display:grid;grid-template-columns:1.5fr .8fr .8fr auto;gap:10px;margin-bottom:14px}.toolbar input,.toolbar select{width:100%;border:1px solid var(--line);background:var(--panel-soft);color:var(--text);padding:12px 14px;border-radius:14px}.chip-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}.chip{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);cursor:pointer}.chip.active{background:rgba(124,92,255,.16);border-color:rgba(124,92,255,.42);color:#fff}.list{display:grid;gap:14px}.empty{padding:34px;border:1px dashed var(--line);border-radius:18px;color:var(--muted);text-align:center}.card{display:grid;grid-template-columns:170px 1fr auto;gap:16px;padding:16px;border:1px solid var(--line);border-radius:22px;background:rgba(255,255,255,.03)}.thumb{width:170px;height:128px;border-radius:18px;background:#11151d;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden;color:var(--muted);font-size:13px}.thumb img{width:100%;height:100%;object-fit:cover}.meta-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.meta-top h3{margin:0;font-size:21px}.sub{margin:6px 0 0;color:var(--muted);font-size:13px}.summary{margin:12px 0;color:#dbe2f2;line-height:1.6}.tag-list{display:flex;gap:8px;flex-wrap:wrap}.tag{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(124,92,255,.16);color:#dfd7ff}.type-badge{font-size:12px;padding:6px 10px;border-radius:999px;background:rgba(77,226,197,.12);color:#abfff0;text-transform:capitalize}.pin{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:#ffe09e;margin-top:10px}.side-actions{display:grid;gap:8px;align-content:start}.mini-btn{background:#252d40;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:10px 12px;cursor:pointer;font-weight:600;min-width:110px}.mini-btn.delete{background:#3a2025;color:#ffd6d6}.mini-btn.ai{background:rgba(124,92,255,.16);color:#ece7ff}.status{min-height:22px;margin-top:10px;color:var(--muted);font-size:14px}.status.success{color:var(--green)}.status.error{color:var(--red)}.status.warning{color:var(--yellow)}.footnote{margin-top:12px;color:var(--muted);font-size:12px;line-height:1.5}.lock-screen{display:none}.locked .app-shell{display:none}.locked .lock-screen{display:grid;place-items:center;min-height:100vh;padding:20px}.lock-card{width:min(100%,480px);padding:28px;background:var(--panel);border:1px solid var(--line);border-radius:28px;box-shadow:var(--shadow)}.lock-card h2{margin:0 0 10px;font-size:32px}.lock-card p{margin:0;color:var(--muted)}
+@media (max-width:1020px){.hero-grid{grid-template-columns:1fr}.form-panel{position:static}.toolbar{grid-template-columns:1fr 1fr}.card{grid-template-columns:1fr}.thumb{width:100%;height:220px}}
+@media (max-width:700px){.stats{grid-template-columns:1fr 1fr}.actions,.row,.toolbar{grid-template-columns:1fr}.title h1{font-size:34px}}
 </style>
 </head>
-<body>
+<body class="locked">
+<div class="lock-screen">
+  <div class="lock-card">
+    <h2>Private vault</h2>
+    <p>You need to sign in before browsing your second brain.</p>
+    <div style="margin-top:18px;"><a href="/login" style="display:inline-flex;padding:12px 14px;border-radius:14px;background:linear-gradient(135deg,var(--brand),#966dff);color:#fff;text-decoration:none;font-weight:700;">Go to login</a></div>
+  </div>
+</div>
+<div class="app-shell">
 <div class="container">
   <div class="top">
     <div class="title">
       <h1>Second Brain</h1>
-      <p>Dump ideas, links, notes, snippets, and images into one place. The app auto-builds summary and tags so you can find things later instead of forgetting them.</p>
+      <p>Capture ideas, links, notes, snippets, and images in one calm place. Search later, pin what matters, and let AI refine your summaries when you want it.</p>
     </div>
-    <div class="stats">
-      <div class="stat"><strong id="itemCount">0</strong><span>Total items</span></div>
-      <div class="stat"><strong id="tagCount">0</strong><span>Unique tags</span></div>
-      <div class="stat"><strong id="pinnedCount">0</strong><span>Pinned items</span></div>
+    <div class="header-actions">
+      <div id="aiIndicator" class="ai-indicator off">AI summary: off</div>
+      <button id="newItemBtn" class="pill-btn" type="button">New item</button>
+      <button id="logoutBtn" class="pill-btn" type="button">Log out</button>
     </div>
   </div>
-
-  <div class="grid">
+  <div class="stats">
+    <div class="stat"><strong id="itemCount">0</strong><span>Total items</span></div>
+    <div class="stat"><strong id="tagCount">0</strong><span>Unique tags</span></div>
+    <div class="stat"><strong id="pinnedCount">0</strong><span>Pinned items</span></div>
+    <div class="stat"><strong id="imageCount">0</strong><span>Image entries</span></div>
+  </div>
+  <div class="hero-grid">
     <section class="panel form-panel">
-      <h2 id="formTitle">Quick capture</h2>
-      <p class="helper">Save something fast. Add tags manually if you want, the app will still suggest more from your content.</p>
+      <div class="panel-title"><h2 id="formTitle">Quick capture</h2><button id="generatePreviewSummaryBtn" class="ghost" type="button">AI draft</button></div>
+      <p class="helper">Save something fast. Manual tags are optional — the app will still infer some from the text. The AI button improves summary/tags when you have an API key.</p>
       <form id="itemForm" class="form">
         <input type="hidden" id="editingId" value="">
-        <div class="field">
-          <label for="title">Title</label>
-          <input id="title" name="title" placeholder="Example: App idea for study planner" required>
-        </div>
+        <div class="field"><label for="title">Title</label><input id="title" name="title" placeholder="Example: Voice note about an app idea" required></div>
         <div class="row">
-          <div class="field">
-            <label for="type">Type</label>
-            <select id="type" name="type">
-              <option value="idea">Idea</option>
-              <option value="note">Note</option>
-              <option value="link">Link</option>
-              <option value="snippet">Snippet</option>
-              <option value="image">Image</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="source">Source</label>
-            <input id="source" name="source" placeholder="manual, article, youtube...">
-          </div>
+          <div class="field"><label for="type">Type</label><select id="type" name="type"><option value="idea">Idea</option><option value="note">Note</option><option value="link">Link</option><option value="snippet">Snippet</option><option value="image">Image</option></select></div>
+          <div class="field"><label for="source">Source</label><input id="source" name="source" placeholder="manual, article, youtube..."></div>
         </div>
-        <div class="field">
-          <label for="url">Link</label>
-          <input id="url" name="url" placeholder="https://example.com">
-        </div>
-        <div class="field">
-          <label for="content">Content</label>
-          <textarea id="content" name="content" placeholder="Paste the note, idea, text snippet, or whatever you want to remember..."></textarea>
-        </div>
-        <div class="field">
-          <label for="tags">Manual tags (comma separated)</label>
-          <input id="tags" name="tags" placeholder="productivity, startup, ui">
-        </div>
+        <div class="field"><label for="url">Link</label><input id="url" name="url" placeholder="https://example.com"></div>
+        <div class="field"><label for="content">Content</label><textarea id="content" name="content" placeholder="Paste the idea, note, text snippet, meeting recap, research quote, or whatever you want to remember..."></textarea></div>
+        <div class="field"><label for="tags">Manual tags (comma separated)</label><input id="tags" name="tags" placeholder="ai, learning, startup"></div>
         <div class="row">
-          <div class="field">
-            <label for="summary">Summary override (optional)</label>
-            <input id="summary" name="summary" placeholder="Leave empty to auto-generate">
-          </div>
-          <div class="field">
-            <label for="attachment">Image attachment</label>
-            <input id="attachment" name="attachment" type="file" accept="image/*">
-          </div>
+          <div class="field"><label for="summary">Summary</label><input id="summary" name="summary" placeholder="Leave empty to auto-generate"></div>
+          <div class="field"><label for="attachment">Image attachment</label><input id="attachment" name="attachment" type="file" accept="image/*"></div>
         </div>
-        <label style="display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;">
-          <input id="isPinned" name="isPinned" type="checkbox" style="width:auto;accent-color:var(--brand)"> Pin this item
-        </label>
+        <label style="display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;"><input id="isPinned" name="isPinned" type="checkbox" style="width:auto;accent-color:var(--brand)"> Pin this item</label>
         <div class="actions">
           <button class="primary" type="submit" id="submitBtn">Save item</button>
-          <button class="secondary" type="button" id="resetBtn">Reset form</button>
+          <button class="secondary" type="button" id="resetBtn">Reset</button>
+          <button class="ghost" type="button" id="loadDemoBtn">Demo data</button>
         </div>
         <div id="status" class="status"></div>
       </form>
       <div id="preview" class="preview">Image preview will appear here when you select a file.</div>
+      <p class="footnote">Current auth is a simple single-user login. Good for personal use now, easy to replace with a fuller auth system later.</p>
     </section>
-
     <section class="panel content-panel">
       <div class="toolbar">
         <input id="searchInput" placeholder="Search title, content, summary, or tags...">
-        <select id="typeFilter">
-          <option value="">All types</option>
-          <option value="idea">Idea</option>
-          <option value="note">Note</option>
-          <option value="link">Link</option>
-          <option value="snippet">Snippet</option>
-          <option value="image">Image</option>
-        </select>
+        <select id="typeFilter"><option value="">All types</option><option value="idea">Idea</option><option value="note">Note</option><option value="link">Link</option><option value="snippet">Snippet</option><option value="image">Image</option></select>
         <select id="tagFilter"><option value="">All tags</option></select>
         <button class="secondary" type="button" id="refreshBtn">Refresh</button>
       </div>
@@ -136,6 +81,7 @@ button,input,textarea,select{font:inherit}
       <div id="itemsList" class="list"></div>
     </section>
   </div>
+</div>
 </div>
 <script src="script.js"></script>
 </body>

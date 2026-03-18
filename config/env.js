@@ -15,6 +15,11 @@ module.exports = {
   nodeEnv: process.env.NODE_ENV || "development",
   port: Number(process.env.PORT) || 3001,
   mongodbUri: requireEnv("MONGODB_URI"),
+  adminUsername: process.env.ADMIN_USERNAME || "admin",
+  adminPassword: process.env.ADMIN_PASSWORD || "123456",
+  jwtSecret: process.env.JWT_SECRET || "change-me",
+  openAiApiKey: process.env.OPENAI_API_KEY || "",
+  openAiModel: process.env.OPENAI_MODEL || "gpt-4o-mini",
   cloudinary: {
     cloudName: requireEnv("CLOUDINARY_CLOUD_NAME"),
     apiKey: requireEnv("CLOUDINARY_API_KEY"),

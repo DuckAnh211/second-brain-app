@@ -2,8 +2,12 @@ const router = require("express").Router()
 const Item = require("../models/Item")
 const upload = require("../services/uploadService")
 const { uploadAttachment, deleteAttachment } = require("../services/cloudinaryService")
+const { generateItemSummary } = require("../services/aiService")
 const asyncHandler = require("../utils/asyncHandler")
+const { authenticate } = require("../middleware/auth")
 const { buildItemInput, uniqueNormalizedTags } = require("../utils/itemHelpers")
+
+router.use(authenticate)
 
 router.get(
   "/",
@@ -77,6 +81,23 @@ router.put(
     }
 
     Object.assign(item, input, { attachment })
+    await item.save()
+
+    res.json(item)
+  })
+)
+
+router.post(
+  "/:id/ai-summary",
+  asyncHandler(async (req, res)=>{
+    const item = await Item.findById(req.params.id)
+    if(!item){
+      return res.status(404).json({ message: "Item not found." })
+    }
+
+    const aiResult = await generateItemSummary(item)
+    item.summary = aiResult.summary || item.summary
+    item.tags = uniqueNormalizedTags([...(item.tags || []), ...(aiResult.tags || [])])
     await item.save()
 
     res.json(item)
