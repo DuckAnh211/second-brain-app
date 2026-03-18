@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Second Brain Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1117;--panel:#171a22;--line:#2d3342;--text:#eef2ff;--muted:#a4aec4;--brand:#7c5cff;--brand-soft:#9b88ff;--radius:24px}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(circle at top left, rgba(124,92,255,.22), transparent 35%),radial-gradient(circle at bottom right, rgba(61,213,152,.16), transparent 30%),var(--bg);color:var(--text);font-family:"Inter",sans-serif}.card{width:min(100%,430px);margin:24px;padding:28px;background:rgba(23,26,34,.95);border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 24px 60px rgba(0,0,0,.35)}h1{margin:0 0 8px;font-size:34px}p{margin:0 0 18px;color:var(--muted)}label{display:block;font-size:14px;margin-bottom:12px;color:var(--muted)}input{width:100%;margin-top:8px;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:#1f2430;color:var(--text)}button{width:100%;border:none;border-radius:14px;padding:13px 14px;background:var(--brand);color:#fff;font-weight:700;cursor:pointer}button:hover{background:var(--brand-soft)}.status{margin-top:14px;min-height:22px;font-size:14px}.status.error{color:#ff7c7c}.status.success{color:#63e6b0}
+</style>
+</head>
+<body>
+<main class="card"><h1>Second Brain</h1><p>Sign in to your private idea vault.</p><form id="loginForm"><label>Username<input name="username" required placeholder="admin"></label><label>Password<input name="password" type="password" required placeholder="••••••••"></label><button type="submit">Sign in</button><div id="status" class="status"></div></form></main>
+<script>
+const form=document.getElementById('loginForm')
+const statusBox=document.getElementById('status')
+const TOKEN_KEY='secondBrainToken'
+form.addEventListener('submit',async(event)=>{event.preventDefault();statusBox.className='status';statusBox.textContent='Signing in...';try{const data=new URLSearchParams(new FormData(form));const response=await fetch('/api/auth/login',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:data});const payload=await response.json();if(!response.ok||!payload.token){throw new Error(payload.message||'Unable to sign in.')}localStorage.setItem(TOKEN_KEY,payload.token);localStorage.setItem('secondBrainAiEnabled',String(Boolean(payload.aiEnabled)));statusBox.className='status success';statusBox.textContent='Login successful. Redirecting...';window.location.href='/'}catch(error){statusBox.className='status error';statusBox.textContent=error.message}})
+</script>
+</body>
+</html>
